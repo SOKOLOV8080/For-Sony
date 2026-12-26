@@ -1,0 +1,170 @@
+@import "@fontsource-variable/onest";
+@import "@fontsource-variable/caveat";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Onest Variable", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --font-display: "Onest Variable", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  --font-hand: "Caveat Variable", "Segoe Script", cursive;
+
+  /* текст и нейтральные */
+  --color-plum-950: #111827;
+  --color-plum-900: #1f2937; /* основной текст */
+  --color-plum-700: #4b5563;
+  --color-plum-500: #6b7280; /* вторичный текст */
+  --color-plum-300: #b4b0c6;
+  --color-plum-100: #ece8f8;
+
+  /* акценты */
+  --color-orchid: #8b5cf6; /* violet-500, primary */
+  --color-orchid-deep: #7c3aed;
+  --color-rose: #ec4899; /* pink-500, secondary */
+  --color-win: #10b981; /* emerald-500, успех и матч */
+  --color-blush: #fcf8ff;
+  --color-lilac: #f5f1ff;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  /* iOS: не увеличивать шрифт при повороте экрана */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-plum-900);
+  background: linear-gradient(135deg, #fff1f2 0%, #faf5ff 48%, #e0e7ff 100%) fixed;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: -0.022em;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  touch-action: manipulation; /* без задержки и двойного тапа-зума */
+}
+
+/* интерфейс как у приложения: текст кнопок и карточек не выделяется долгим нажатием */
+button,
+nav,
+header {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+img {
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  /* 16px — чтобы iOS Safari не зумил поле при фокусе */
+  font-size: 16px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+textarea {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* поля даты и времени в iOS Safari: одинаковая высота и выравнивание */
+input[type="date"],
+input[type="time"] {
+  min-height: 3rem;
+  display: block;
+  text-align: left;
+}
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-orchid);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* стеклянная панель: шапка, таббар, окна */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+}
+
+/* шапка и таббар: то же стекло, но плотнее, чтобы контент под ними не мешал */
+.glass-bar {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+}
+
+/* стеклянная карточка с мягкой тенью */
+.surface {
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 20px 44px -26px rgba(109, 40, 217, 0.35);
+}
+
+/* живой фон: медленно плывущие световые пятна */
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(8vw, 6vh, 0) scale(1.12); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-9vw, -5vh, 0) scale(1.08); }
+}
+@keyframes drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(5vw, -8vh, 0) scale(0.95); }
+}
+@keyframes rise {
+  0% { transform: translate3d(0, 20px, 0) scale(0.6) rotate(0deg); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translate3d(var(--dx, 0), -70vh, 0) scale(1.1) rotate(var(--rot, 20deg)); opacity: 0; }
+}
+@keyframes sheen {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  60%, 100% { transform: translateX(260%) skewX(-18deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
